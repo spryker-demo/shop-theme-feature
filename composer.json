@@ -1,0 +1,18 @@
+{
+    "name": "spryker-demo/shop-theme-feature",
+    "description": "Shop theme [feature]",
+    "type": "metapackage",
+    "license": "proprietary",
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": ">=8.0",
+        "spryker-demo/shop-theme": "*",
+        "spryker-demo/shop-theme-gui": "*",
+        "spryker-demo/shop-theme-storage": "*",
+        "spryker-demo/shop-theme-widget": "*"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
