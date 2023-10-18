@@ -107,13 +107,31 @@ use Spryker\Service\FlysystemAws3v3FileSystem\Plugin\Flysystem\Aws3v3FilesystemB
     }
 ```
 
+### Wire the ShopThemeGui plugins
+
+```
+# src/Pyz/Zed/ShopThemeGui/ShopThemeGuiDependencyProvider.php
+
+use Spryker\Zed\StoreGui\Communication\Plugin\Form\StoreRelationDropdownFormTypePlugin;
+
+
+    protected function getAclEntityConfigurationExpanderPlugins(): FormTypeInterface
+    {
+        new StoreRelationDropdownFormTypePlugin();
+    }
+
+```
+
 ### Wire the publisher plugins
 
 ```
 # src/Pyz/Zed/Publisher/PublisherDependencyProvider.php
 
-use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopTheme\ShopThemeStoragePublisherPlugin;
-use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopThemePublisherTriggerPlugin;
+use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopTheme\ShopThemeStorageDeleteByShopThemeStorePublisherPlugin;
+use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopTheme\ShopThemeStorageDeletePublisherPlugin;
+use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopTheme\ShopThemeStorageWriteByThemeStorePublisherPlugin;
+use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopTheme\ShopThemeStorageWritePublisherPlugin;
+
 
     protected function getPublisherPlugins(): array
     {
@@ -126,10 +144,30 @@ use SprykerDemo\Zed\ShopThemeStorage\Communication\Plugin\Publisher\ShopThemePub
     public function getShopThemeStoragePlugins(): array
     {
         return [
-            new ShopThemeStoragePublisherPlugin(),
+            new ShopThemeStorageDeleteByShopThemeStorePublisherPlugin(),
+            new ShopThemeStorageDeletePublisherPlugin(),
+            new ShopThemeStorageWriteByThemeStorePublisherPlugin(),
+            new ShopThemeStorageWritePublisherPlugin(),
         ];
     }
 
+
+```
+### Wire the Acl plugins
+
+```
+# src/Pyz/Zed/AclMerchantPortal/AclMerchantPortalDependencyProvider.php
+
+use SprykerDemo\Zed\ShopTheme\Communication\Plugin\AclMerchantPortal\ShopThemeAclEntityConfigurationExpanderPlugin;
+
+
+    protected function getAclEntityConfigurationExpanderPlugins(): array
+    {
+        return [
+            ...
+            new ShopThemeAclEntityConfigurationExpanderPlugin(),
+        ];
+    }
 
 ```
 
