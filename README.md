@@ -2,16 +2,6 @@
 
 ## Installation
 
-### Add repositories to composer as they are not registered in packagist.org
-
-```
-composer config repositories.spryker-demo-shop-theme-feature path './demo-vendor/shop-theme-feature'
-composer config repositories.spryker-demo-shop-theme path './demo-vendor/shop-theme'
-composer config repositories.spryker-demo-shop-theme-gui path './demo-vendor/shop-theme-gui'
-composer config repositories.spryker-demo-shop-theme-storage path './demo-vendor/shop-theme-storage'
-composer config repositories.spryker-demo-shop-theme-widget path './demo-vendor/shop-theme-widget'
-```
-
 ### Install feature
 
 ```
@@ -22,8 +12,8 @@ composer require spryker-demo/shop-theme-feature
 
 ```
 $config[KernelConstants::CORE_NAMESPACES] = [
-    ...
     'SprykerDemo',
+     ...
 ];
 ```
 
@@ -46,65 +36,6 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
     ],
     ...
 ];
-```
-
-### Wire filesystem reader, writer and stream plugins
-
-```
-# src/Pyz/Service/FileSystem/FileSystemDependencyProvider.php
-
-use Spryker\Service\FileSystem\FileSystemDependencyProvider as SprykerFileSystemDependencyProvider;
-use Spryker\Service\Flysystem\Plugin\FileSystem\FileSystemReaderPlugin;
-use Spryker\Service\Flysystem\Plugin\FileSystem\FileSystemStreamPlugin;
-use Spryker\Service\Flysystem\Plugin\FileSystem\FileSystemWriterPlugin;
-
-class FileSystemDependencyProvider extends SprykerFileSystemDependencyProvider
-{
-    /**
-     * @return \Spryker\Service\Flysystem\Plugin\FileSystem\FileSystemReaderPlugin
-     */
-    protected function getFileSystemReaderPlugin(): FileSystemReaderPlugin
-    {
-        return new FileSystemReaderPlugin();
-    }
-
-    /**
-     * @return \Spryker\Service\Flysystem\Plugin\FileSystem\FileSystemWriterPlugin
-     */
-    protected function getFileSystemWriterPlugin(): FileSystemWriterPlugin
-    {
-        return new FileSystemWriterPlugin();
-    }
-
-    /**
-     * @return \Spryker\Service\Flysystem\Plugin\FileSystem\FileSystemStreamPlugin
-     */
-    protected function getFileSystemStreamPlugin(): FileSystemStreamPlugin
-    {
-        return new FileSystemStreamPlugin();
-    }
-}
-```
-
-### Wire the Aws S3 plugin
-
-```
-# src/Pyz/Service/FlySystem/FlySystemDependencyProvider.php
-
-use Spryker\Service\FlysystemAws3v3FileSystem\Plugin\Flysystem\Aws3v3FilesystemBuilderPlugin;
-...
-    protected function addFilesystemBuilderPluginCollection($container): Container
-    {
-        $container->set(static::PLUGIN_COLLECTION_FILESYSTEM_BUILDER, function (Container $container) {
-            return [
-                ...
-                new Aws3v3FilesystemBuilderPlugin(),
-                ...
-            ];
-        });
-
-        return $container;
-    }
 ```
 
 ### Wire the ShopThemeGui plugins
