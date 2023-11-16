@@ -7,10 +7,10 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.0",
-        "spryker-demo/shop-theme": "*",
-        "spryker-demo/shop-theme-gui": "*",
-        "spryker-demo/shop-theme-storage": "*",
-        "spryker-demo/shop-theme-widget": "*"
+        "spryker-demo/shop-theme": "^1.0.0",
+        "spryker-demo/shop-theme-gui": "^1.0.0",
+        "spryker-demo/shop-theme-storage": "^1.0.0",
+        "spryker-demo/shop-theme-widget": "^1.0.0"
     },
     "config": {
         "sort-packages": true
