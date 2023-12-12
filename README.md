@@ -36,7 +36,34 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
     ],
     ...
 ];
+
+# config/Shared/config_default.php
+
+$config[FileSystemConstants::FILESYSTEM_SERVICE] = [
+    ...
+    'logo' => [
+        'sprykerAdapterClass' => Aws3v3FilesystemBuilderPlugin::class,
+        'root' => '',
+        'path' => 'sc-b2b/yves/logo/',
+        'key' => getenv('AWS_S3_KEY') ?? '',
+        'secret' => getenv('AWS_S3_SECRET') ?? '',
+        'bucket' => 'spryker-scb2b',
+        'version' => '2006-03-01',
+        'region' => 'eu-west-2',
+    ],
+    ...
+];
 ```
+
+### Add default theme logo path to the environment config
+
+```
+# config/Shared/config_default.php
+
+$config[ShopThemeConstants::SHOP_THEME_DEFAULT_LOGO_PATH] = getenv('SHOP_THEME_DEFAULT_LOGO_PATH');
+
+```
+
 ### Wire filesystem reader, writer and stream plugins
 
 ```
