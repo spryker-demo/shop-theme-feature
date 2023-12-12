@@ -60,7 +60,7 @@ $config[FileSystemConstants::FILESYSTEM_SERVICE] = [
 ```
 # config/Shared/config_default.php
 
-$config[ShopThemeConstants::SHOP_THEME_DEFAULT_LOGO_PATH] = getenv('SHOP_THEME_DEFAULT_LOGO_PATH');
+$config[ShopThemeConstants::DEFAULT_LOGO_PATH] = getenv('SHOP_THEME_DEFAULT_LOGO_PATH');
 
 ```
 
