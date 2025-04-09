@@ -6,7 +6,7 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.0",
+        "php": ">=8.2",
         "spryker-demo/shop-theme": "^1.0.0",
         "spryker-demo/shop-theme-data-import": "^1.0.0",
         "spryker-demo/shop-theme-gui": "^1.0.0",
