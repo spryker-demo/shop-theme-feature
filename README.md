@@ -139,6 +139,23 @@ use Spryker\Zed\StoreGui\Communication\Plugin\Form\StoreRelationDropdownFormType
 
 ```
 
+### Implement and wire ShopThemeStoreSourcePlugin
+
+```
+# src/Pyz/Zed/ShopThemeGui/ShopThemeGuiDependencyProvider.php
+
+use SprykerDemo\Zed\ShopThemeGui\Dependency\Plugin\ShopThemeStoreSourcePluginInterface;
+
+    /**
+     * @return \SprykerDemo\Zed\ShopThemeGui\Dependency\Plugin\ShopThemeStoreSourcePluginInterface
+     */
+    protected function getShopThemeStoreSourcePlugin(): ShopThemeStoreSourcePluginInterface
+    {
+        // Wire your custom ShopThemeStoreSourcePlugin here.
+    }
+
+```
+
 ### Wire the publisher plugins
 
 ```
